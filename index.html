@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ThePsycheFiles — Psychology × Anime</title>
+<meta name="description" content="Real psychology concepts explained through anime, manga, and pop culture. Parasocial bonds, Jungian theory, trauma, and more." />
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0d0d12;
+    --bg2: #14141c;
+    --bg3: #1a1a26;
+    --accent: #8b5cf6;
+    --accent2: #a78bfa;
+    --accent-dim: rgba(139,92,246,0.15);
+    --text: #f0edf8;
+    --muted: #8b85a8;
+    --border: #2a2840;
+    --tag-bg: #1e1b30;
+    --radius: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ── NAV ── */
+  nav {
+    background: rgba(13,13,18,0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: var(--accent2);
+  }
+  .nav-logo span { color: var(--muted); font-weight: 400; font-size: 0.95rem; }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .nav-links a:hover { color: var(--text); transition: color 0.2s; }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.45rem 1.1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    color: var(--accent2);
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -1px;
+    margin-bottom: 1.25rem;
+    background: linear-gradient(140deg, #f0edf8 20%, #a78bfa 75%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 480px;
+    margin: 0 auto 2.25rem;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.7rem 1.6rem;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.87; transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--accent2);
+    padding: 0.7rem 1.6rem;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { background: var(--tag-bg); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+
+  .section-label h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+
+  .section-label a {
+    font-size: 0.85rem;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .section-label a:hover { color: var(--accent2); }
+
+  /* ── FEATURED ── */
+  .featured-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 2.5rem;
+    align-items: center;
+    margin-bottom: 3rem;
+    transition: border-color 0.25s;
+  }
+  .featured-card:hover { border-color: var(--accent); }
+
+  .featured-badge {
+    display: inline-block;
+    background: var(--accent-dim);
+    color: var(--accent2);
+    font-size: 0.72rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 0.28rem 0.8rem;
+    border-radius: 20px;
+    border: 1px solid rgba(139,92,246,0.3);
+    margin-bottom: 1rem;
+  }
+
+  .featured-card h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.85rem;
+  }
+
+  .featured-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+  }
+
+  .featured-art {
+    background: var(--bg3);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.5rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--border);
+  }
+
+  .read-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--accent2);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: gap 0.2s;
+  }
+  .read-link:hover { gap: 0.7rem; }
+
+  /* ── POSTS GRID ── */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .post-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .post-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .card-art {
+    height: 130px;
+    background: var(--bg3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.75rem;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+
+  .card-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--accent2);
+    margin-bottom: 0.55rem;
+    font-weight: 600;
+  }
+
+  .card-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 0.6rem;
+  }
+
+  .card-excerpt {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .card-meta {
+    margin-top: 1.1rem;
+    font-size: 0.76rem;
+    color: var(--muted);
+    display: flex;
+    gap: 1rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.85rem;
+  }
+
+  /* ── TOPICS ── */
+  .topics-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .topic-pill {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    padding: 0.5rem 1.1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    user-select: none;
+  }
+  .topic-pill:hover { border-color: var(--accent); color: var(--accent2); }
+
+  /* ── ABOUT STRIP ── */
+  .about-strip {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .about-inner h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.3px;
+  }
+
+  .about-inner p { color: var(--muted); font-size: 0.95rem; line-height: 1.75; }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .stat-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--accent2);
+    line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+
+  .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .newsletter h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.6rem; letter-spacing: -0.3px; }
+  .newsletter p { color: var(--muted); font-size: 0.93rem; margin-bottom: 2rem; }
+
+  .nl-form {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .nl-form input {
+    flex: 1;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.7rem 1.1rem;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  .nl-form input:focus { border-color: var(--accent); }
+  .nl-form input::placeholder { color: var(--muted); }
+
+  .nl-note { font-size: 0.75rem; color: var(--muted); margin-top: 0.85rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 2;
+  }
+
+  footer .footer-logo { color: var(--accent2); font-weight: 700; font-size: 0.95rem; display: block; margin-bottom: 0.5rem; }
+  footer .footer-links { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 1.25rem; }
+  footer .footer-links a:hover { color: var(--text); }
+  footer .footer-copy { color: var(--muted); opacity: 0.6; font-size: 0.78rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 720px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+
+    .hero { padding: 4rem 1.5rem 3rem; }
+
+    .featured-card {
+      grid-template-columns: 1fr;
+      padding: 1.75rem;
+    }
+    .featured-art { display: none; }
+    .featured-card h2 { font-size: 1.3rem; }
+
+    .posts-grid { grid-template-columns: 1fr; }
+
+    .about-inner {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .nl-form { flex-direction: column; }
+    .nl-form input, .btn-primary { width: 100%; text-align: center; }
+
+    .section { padding: 2.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="nav-logo">ThePsycheFiles <span>/ blog</span></div>
+  <div class="nav-links">
+    <a href="#posts">posts</a>
+    <a href="#topics">topics</a>
+    <a href="#about">about</a>
+    <a href="#newsletter">newsletter</a>
+  </div>
+  <a href="https://youtube.com/@ThePsycheFiles" target="_blank" class="nav-cta">YouTube ↗</a>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-eyebrow">🧠 Psychology × Anime</div>
+  <h1>Your mind, explained through the stories you love</h1>
+  <p>Real psychology — parasocial bonds, shadow selves, trauma theory — broken down using anime, manga, and pop culture.</p>
+  <div class="hero-actions">
+    <a href="#posts" class="btn-primary">Read the blog</a>
+    <a href="https://youtube.com/@ThePsycheFiles" target="_blank" class="btn-ghost">Watch on YouTube</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ── POSTS ── -->
+<section class="section" id="posts">
+
+  <!-- Featured -->
+  <div class="featured-card">
+    <div>
+      <div class="featured-badge">⭐ Featured post</div>
+      <h2>The Psychology of Anime — Why We Get So Attached</h2>
+      <p>Ushio's death in Clannad hit different. But why do fictional characters make us cry real tears? Parasocial relationships, mirror neurons, the mere exposure effect, and Jungian shadow theory explain everything.</p>
+      <a href="#" class="read-link">Read article →</a>
+    </div>
+    <div class="featured-art">🧠</div>
+  </div>
+
+  <!-- Grid -->
+  <div class="section-label">
+    <h2>Latest posts</h2>
+    <a href="#">View all →</a>
+  </div>
+
+  <div class="posts-grid">
+
+    <div class="post-card">
+      <div class="card-art">🪞</div>
+      <div class="card-body">
+        <div class="card-tag">Jungian Theory</div>
+        <div class="card-title">Your favourite villain is your shadow self</div>
+        <div class="card-excerpt">Jung's shadow archetype shows up everywhere in anime. Light Yagami, Griffith, Sasuke — why we root for them anyway.</div>
+        <div class="card-meta"><span>Jun 5, 2025</span><span>6 min read</span></div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="card-art">🔗</div>
+      <div class="card-body">
+        <div class="card-tag">Parasocial Bonds</div>
+        <div class="card-title">Why One Piece keeps you hooked 1,000+ episodes in</div>
+        <div class="card-excerpt">Parasocial relationships, the mere exposure effect, and why Luffy feels like a real friend even though he's ink on paper.</div>
+        <div class="card-meta"><span>May 28, 2025</span><span>8 min read</span></div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="card-art">😤</div>
+      <div class="card-body">
+        <div class="card-tag">Motivation</div>
+        <div class="card-title">Why shonen protagonists never give up — and what we can learn</div>
+        <div class="card-excerpt">Grit, Dweck's growth mindset, and why Naruto's nindo is actually solid psychology backed by real research.</div>
+        <div class="card-meta"><span>May 15, 2025</span><span>5 min read</span></div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="card-art">💔</div>
+      <div class="card-body">
+        <div class="card-tag">Trauma & Healing</div>
+        <div class="card-title">How Demon Slayer portrays PTSD better than most therapy dramas</div>
+        <div class="card-excerpt">Tanjiro's grief, Zenitsu's panic disorder, Inosuke's feral upbringing — the DSM-5 didn't write this, but it could have.</div>
+        <div class="card-meta"><span>May 2, 2025</span><span>7 min read</span></div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="card-art">👁️</div>
+      <div class="card-body">
+        <div class="card-tag">Cognitive Biases</div>
+        <div class="card-title">Death Note is a masterclass in confirmation bias</div>
+        <div class="card-excerpt">Light Yagami didn't lose because he was stupid. He lost because of how the human brain filters evidence to confirm what it already believes.</div>
+        <div class="card-meta"><span>Apr 20, 2025</span><span>6 min read</span></div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="card-art">🌊</div>
+      <div class="card-body">
+        <div class="card-tag">Emotion Regulation</div>
+        <div class="card-title">The flow state, explained by Haikyuu's Kageyama</div>
+        <div class="card-excerpt">Csikszentmihalyi's flow theory, peak performance psychology, and why the court feels different when everything clicks.</div>
+        <div class="card-meta"><span>Apr 8, 2025</span><span>5 min read</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── TOPICS ── -->
+<div class="divider"></div>
+<section class="section" id="topics">
+  <div class="section-label">
+    <h2>Browse by topic</h2>
+  </div>
+  <div class="topics-grid">
+    <div class="topic-pill">Parasocial bonds</div>
+    <div class="topic-pill">Jungian theory</div>
+    <div class="topic-pill">Trauma &amp; healing</div>
+    <div class="topic-pill">Motivation &amp; grit</div>
+    <div class="topic-pill">Attachment theory</div>
+    <div class="topic-pill">Cognitive biases</div>
+    <div class="topic-pill">Emotion regulation</div>
+    <div class="topic-pill">Identity &amp; self</div>
+    <div class="topic-pill">Personality types</div>
+    <div class="topic-pill">Social psychology</div>
+    <div class="topic-pill">Neuroscience</div>
+    <div class="topic-pill">Moral psychology</div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<div class="about-strip" id="about">
+  <div class="about-inner">
+    <div>
+      <h3>What is ThePsycheFiles?</h3>
+      <p>A blog (and YouTube channel) that takes real, evidence-based psychology and explains it through the anime and pop culture you already love. No textbooks. No jargon walls. Just the stuff that actually makes you go "wait, that explains everything."</p>
+      <br />
+      <p style="color: var(--muted); font-size: 0.9rem;">Written from Kollam, Kerala 🇮🇳 — powered by too much anime and a dangerous amount of curiosity.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Articles</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Topics</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">~6</div>
+        <div class="stat-label">Min avg read</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Free forever</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── NEWSLETTER ── -->
+<div id="newsletter">
+  <div class="newsletter">
+    <h3>Get new posts in your inbox</h3>
+    <p>One email per week. No spam. Just psychology and anime, every Thursday.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="your@email.com" />
+      <button class="btn-primary" onclick="this.textContent='Subscribed ✓'; this.style.background='#22c55e'">Subscribe</button>
+    </div>
+    <p class="nl-note">No spam. Unsubscribe anytime.</p>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span class="footer-logo">ThePsycheFiles</span>
+  <div class="footer-links">
+    <a href="#posts">Posts</a>
+    <a href="#topics">Topics</a>
+    <a href="#about">About</a>
+    <a href="https://youtube.com/@ThePsycheFiles" target="_blank">YouTube ↗</a>
+  </div>
+  <p class="footer-copy">© 2025 ThePsycheFiles · Made with curiosity in Kollam, Kerala 🇮🇳</p>
+</footer>
+
+</body>
+</html>
